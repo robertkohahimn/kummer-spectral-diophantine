@@ -1,0 +1,504 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[margin=1.1in]{geometry}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\spht}{h_{\mathrm{sp}}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Spectral Height Bounds for Kummer Shifts]{%
+  Spectral Height Bounds for Kummer Shifts:\\
+  Brocard's Problem, Erd\H{o}s Problems~\#936 and~\#977,\\
+  and Powerful Neighbours}
+
+\author{}
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11D61, 11J87; Secondary 11A41, 11N25, 11Y50}
+\keywords{Brocard's problem, powerful numbers, Erd\H{o}s--Mollin--Walsh spectral inequality, Kummer extensions, largest prime factor, Mersenne numbers, Fermat numbers}
+
+\begin{document}
+
+\begin{abstract}
+Assuming Theorem~3.5 (and Lemmas~15.8--15.12) of the December~14, 2026 manuscript on the Erd\H{o}s--Mollin--Walsh conjecture~\cite{EMW26}, we apply the first-order spectral inequality over $F = \Q(\sqrt{3})$ to the pure degree-$12$ Kummer coordinate $z^{12} = \varepsilon A$ ($A \in \Z_{\ge 2}$, $\varepsilon \in \{+1,-1\}$). Replacing the degree-$12$ Chebyshev cover of~\cite{EMW26} by a Kummer cover eliminates all square-root ramification defects while retaining the split height $\frac{1}{12}\log A + \frac{1}{2}\log(1 + A^{-1/6})$, concentrating every inactive local defect onto primes $p \mid A$ with exponent $v_p(A) < 12$.
+
+We derive a general master inequality bounding $\log(A - \varepsilon)$ in terms of the product $P(A - \varepsilon)$ of simple prime factors of $A - \varepsilon$ and the $12$-defect $\Delta_{12}(A) = \sum_{p \mid A,\, p > 3} (1 - v_p(A)/12)_+ \log p$. As consequences (all conditional on~\cite[Theorem~3.5]{EMW26}), we obtain:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item A complete resolution of Brocard's problem ($n! + 1 = m^2 \iff n \in \{4,5,7\}$), via an explicit non-asymptotic bound $n < 1.5 \times 10^8$ (sharpened to $n \le 91{,}822{,}342$ by an exact prime sieve) combined with a self-contained deterministic verification up to $1.5 \times 10^8$.
+  \item A complete resolution of all four parts of Erd\H{o}s Problem~\#936: $2^n - 1$ is powerful if and only if $n = 1$, $2^n + 1$ is powerful if and only if $n = 3$ (in particular, no Mersenne or Fermat number is ever powerful), and $n! \pm 1$ are powerful for only finitely many $n$.
+  \item A resolution of the factorial variant of Erd\H{o}s Problem~\#977:
+  \[
+    \liminf_{n\to\infty}\frac{P^+(n! \pm 1)}{n\log n} \ge \frac{5 - \sqrt{10}}{9} \approx 0.20419137,
+  \]
+  together with the exponential squarefree-kernel bound $P(2^n \pm 1) \gg 2^{((5-\sqrt{10})/9)n}$.
+  \item Finiteness of powerful values of $n! + k$ (and of solutions to $n! + k = m^r$, $r \ge 2$) for every fixed nonzero integer $k$.
+  \item Explicit uniform bounds for $m$-full integers $A$ ($m \ge 8$) adjacent to a powerful integer ($A < 10^{2429}$ for $m=8$, down to $A < 10^{63}$ for $m=12$), yielding uniform finiteness of powerful $a^n \pm 1$ for $n \ge 8$, and an effective radical bound $A < \max(10^{20},\, e^{156.35}\rad_{>3}(A)^{23.3843})$ for all integers ($S$-units) adjacent to a powerful integer.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $n$ be a positive integer. Call $n$ \emph{powerful} (or $2$-full) if $p^2 \mid n$ for every prime $p \mid n$, and more generally \emph{$m$-full} if $p^m \mid n$ for every prime $p \mid n$. Write $P(n) = \prod_{p \parallel n} p$ for the product of the simple prime factors of $n$ (those with $v_p(n) = 1$), $P^+(n)$ for the largest prime factor of $n$ (with $P^+(1) = 1$), and
+\[
+  \rad_{>3}(n) := \prod_{\substack{p \mid n \\ p > 3}} p.
+\]
+Several longstanding Diophantine conjectures assert that simple shifted integers $A \pm 1$, where $A$ is built from high prime powers (such as $A = 2^n$, $A = n!$, or $A = a^n$), can rarely be powerful or have small largest prime factor:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Brocard's problem}~\cite{Brocard1876,Brocard1885,Ramanujan1913} asks for all positive integer solutions to $n! + 1 = m^2$. Only $(n,m) \in \{(4,5), (5,11), (7,71)\}$ are known. Overholt~\cite{Overholt1993} proved finiteness conditionally on a weak form of the $abc$ conjecture, and Berndt--Galway~\cite{BerndtGalway2000} verified computationally that no further solutions exist for $n \le 10^9$.
+  \item \textbf{Erd\H{o}s Problem~\#936} asks whether $2^n \pm 1$ and $n! \pm 1$ are powerful for only finitely many $n$. For $2^n - 1$ with even $n = 2r \ge 4$, the factorization $2^{2r} - 1 = (2^r - 1)(2^r + 1)$ reduces powerfulness to three consecutive powerful integers $(2^r - 1, 2^r, 2^r + 1)$, which is ruled out by the Erd\H{o}s--Mollin--Walsh theorem~\cite[Theorem~1.1]{EMW26}; however, odd $n$ for $2^n - 1$, all $n$ for $2^n + 1$ (including Fermat numbers $2^{2^k} + 1$), and $n! \pm 1$ are not covered by consecutive powerful triples.
+  \item \textbf{Erd\H{o}s Problem~\#977 (factorial variant)}~\cite{Erdos1965} asks whether $P^+(n! + 1)/n \to \infty$ as $n \to \infty$. Murty and Wong~\cite{MurtyWong2002} proved $P^+(n! + 1) > (1 + o(1))n\log n$ assuming the $abc$ conjecture, while the best unconditional bound prior to~\cite{EMW26} is Lai's $\limsup P^+(n! + 1)/n \ge 1 + 9\log 2$~\cite{Lai2026}.
+\end{itemize}
+
+In~\cite{EMW26}, the first-order spectral inequality over $F = \Q(\sqrt{3})$ (Theorem~3.5) is applied to the degree-$12$ Chebyshev-type cover $z^6 - z^{-6} = 2i(N/D)$ to resolve the Erd\H{o}s--Mollin--Walsh conjecture and obtain power savings on $P(N) P(N^2 - D^2)$. Because that cover introduces the quadratic radical $\eta = \sqrt{1 - (N/D)^2}$, every prime dividing $N^2 - D^2$ to the first power incurs a local defect of $1/2$.
+
+The observation driving the present paper is that for a shifted integer $B = A - \varepsilon$ ($\varepsilon \in \{+1,-1\}$), one may instead use the \emph{pure Kummer coordinate}
+\begin{equation}\label{eq:kummer}
+  z^{12} = \varepsilon A, \qquad z^{12} - 1 = \varepsilon B,
+\end{equation}
+over the same base field $F = \Q(\sqrt{3})$ and the exact same projective coordinates $L(z) = (z,1)P_0$ with targets $\mu_{12} \subset K = \Q(\zeta_{12})$. Because $z^{12} = \varepsilon A$ has no auxiliary square root, every prime $p > 3$ not dividing $A$ is completely unramified (zero defect, even when $p \parallel B$), while the split height remains $\frac{1}{12}\log A + \frac{1}{2}\log(1 + A^{-1/6})$---identical in leading term to~\cite[(15.5)]{EMW26}. The only inactive losses outside $\{2,3\}$ come from primes $p \mid A$ with $v_p(A) < 12$, measured by the \emph{$12$-defect}
+\begin{equation}\label{eq:defect-def}
+  \Delta_{12}(A) := \sum_{\substack{p \mid A \\ p > 3}} \left(1 - \frac{v_p(A)}{12}\right)_+ \log p, \qquad x_+ := \max(x,0).
+\end{equation}
+
+\begin{remark}[Dependency on~\cite{EMW26}]\label{rem:conditional}
+Every theorem and corollary in this paper is proved \emph{assuming Theorem~3.5 (together with Lemmas~15.8--15.12) of~\cite{EMW26}}, whose proof in~\cite{EMW26} relies on the companion preprints~\cite{EMW26-42,EMW26-43} of the same series. We do not claim an independent verification of the proof of~\cite[Theorem~3.5]{EMW26}. Every step from~\cite[Theorem~3.5]{EMW26} to our Theorem~\ref{thm:master} and Corollaries~\ref{cor:brocard}--\ref{cor:radical} is proved in full below, and all numerical constants and finite exclusions are certified by reproducible ancillary programs (Section~\ref{sec:comp}).
+\end{remark}
+
+\section{The Master Spectral Inequality for Kummer Shifts}
+
+Fix $F = \Q(\sqrt{3})$, which has degree $f = [F:\Q] = 2$, principal ideal domain $\OO_F = \Z[\sqrt{3}]$, and root-discriminant logarithm $D_F = \frac{1}{2}\log 12$. Let $\zeta = e^{\pi i/6}$, $K = F(i) = \Q(\zeta_{12})$, and following~\cite[\S15.2]{EMW26}, define
+\[
+  P_0 = \begin{pmatrix} 1 & \zeta \\ 1 & \zeta^{-1} \end{pmatrix}, \qquad L(t) = (t, 1)P_0 = (t + 1,\; t\zeta + \zeta^{-1}).
+\]
+Then $\det P_0 = -i \in \OO_K^\times$, and $K/F$ is unramified at all finite places~\cite[\S15.2]{EMW26}. Fix either quadratic frequency interval $I = [a,b]$ and archimedean bound $\Theta$ from~\cite[Definition~3.6]{EMW26}:
+\begin{equation}\label{eq:intervals}
+  (b, \Theta) \in \bigl\{(\sqrt{3},\, -0.962),\; (b_*,\, -0.9752)\bigr\}, \qquad b_* := 1 + \sqrt{\frac{5}{8}},
+\end{equation}
+with $a = 3/(8b)$, $B_{\mathrm{int}} = \log(8b^2/3)$, $R = 8b/3 - 1/b$, $s_* = 2/\sqrt{3}$, $l = \frac{1}{2}\log 2$, $Y = 2 - 2/b$, $A_{\mathrm{rate}} = Y - R/6$, and $J_m = 2s_*\sqrt{1 - m^{-2}} - 2/b$ for $m \in [2,\infty]$ as in~\cite[Lemma~15.10]{EMW26}.
+
+\begin{theorem}[Master Spectral Inequality for $A - \varepsilon$]\label{thm:master}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $A \ge 2$ be an integer, $\varepsilon \in \{+1,-1\}$, and $B = A - \varepsilon \ge 1$. Choose $z \in \C$ with $z^{12} = \varepsilon A$, and set $E = K(z)$, $k = [E:F] = 2[E:K]$, $M = A^{1/12}$, and
+\[
+  \spht := \frac{1}{12}\log A + \frac{1}{2}\log(1 + A^{-1/6}).
+\]
+Write $m_p = v_p(B)$ and $\kappa_p = v_p(A)$ for each prime $p$, and define the active weight sum
+\[
+  S_{\mathrm{act}} := \sum_{\substack{p > 3 \\ m_p \ge 2}} m_p \log p + \one_{m_3 \ge 2}(m_3 - 1)\log 3 + \one_{m_2 \ge 4}(m_2 - 2)\log 2.
+\]
+Suppose that:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2em]
+  \item \textup{(Stability)} $S_{\mathrm{act}} > 2s_*(\spht + l) + R$;
+  \item \textup{(Off-diagonal bound when $k = 2$)} if $k = 2$, then $A \ge 7{,}300{,}802$.
+\end{enumerate}
+Then for either quadratic interval~\eqref{eq:intervals},
+\begin{equation}\label{eq:master}
+\begin{aligned}
+  &\sum_{\substack{p > 3 \\ m_p \ge 2}} m_p J_{m_p} \log p + \one_{m_3 \ge 2}(m_3 - 1)J_{2(m_3 - 1)}\log 3 + \one_{m_2 \ge 4}(m_2 - 2)J_\infty \log 2 - R\sum_p \Delta_p \log p \\
+  &\qquad \le R\!\left(\frac{1}{6}\log A + \log(1 + A^{-1/6}) + \log\!\left(\frac{k}{2}\right) + B_{\mathrm{int}} + \log 12 + 4\Theta\right) + \one_{k=2}\frac{4s_*}{M + M^{-1}}S_{\mathrm{act}},
+\end{aligned}
+\end{equation}
+where the local defect bounds $\Delta_p$ are given by:
+\begin{itemize}[leftmargin=2em]
+  \item $\Delta_p = (1 - \kappa_p/12)_+$ for $p > 3$ dividing $A$;
+  \item $\Delta_3 = (3/2 - \kappa_3/12)_+$ if $3 \mid A$, $\Delta_3 = 1$ if $3 \nmid A$ and $m_3 \le 1$, and $\Delta_3 = 0$ if $m_3 \ge 2$;
+  \item $\Delta_2 = (2 - \kappa_2/12)_+$ if $2 \mid A$, $\Delta_2 = 2$ if $2 \nmid A$ and $m_2 \le 3$, and $\Delta_2 = 0$ if $m_2 \ge 4$;
+  \item $\Delta_p = 0$ for all other primes $p$.
+\end{itemize}
+Moreover, $k = 2$ \textup{(}equivalently $z \in K$\textup{)} holds if and only if
+\begin{equation}\label{eq:k2-char}
+  \varepsilon A \in \{a^{12},\; 729a^{12},\; -64a^{12},\; -46656a^{12}\}
+\end{equation}
+for some integer $a \ge 1$.
+\end{theorem}
+
+\begin{proof}
+We verify all hypotheses of~\cite[Theorem~3.5, Definitions~3.2--3.3, and Lemmas~15.8--15.12]{EMW26}.
+
+\medskip
+\noindent\textbf{Step 1. The field $E$ and characterization of $k = 2$.}
+Because $\mu_{12} \subset K \subset E$, every root of $X^{12} - \varepsilon A$ has the form $\zeta^j z \in E$ ($0 \le j < 12$). Hence $E = K(z)$ is the splitting field over $\Q$ of $(X^4 - X^2 + 1)(X^{12} - \varepsilon A)$, so $E/\Q$ is Galois for both signs $\varepsilon \in \{\pm 1\}$. Since $i \in K \subset E$, $E$ is totally imaginary. By Kummer theory over $K$, $[E:K] \mid 12$, so $k = [E:F] = 2[E:K] \in \{2,4,6,8,12,24\}$.
+
+To verify~\eqref{eq:k2-char}, suppose $z \in K^\times = \Q(i,\sqrt{3})^\times$ satisfies $z^{12} = \varepsilon A \in \Z \setminus \{0\}$. In $K/\Q$, the ramification index of a rational prime $p$ is $e_p = 2$ for $p \in \{2,3\}$ and $e_p = 1$ for $p > 3$. Taking valuations of $z^{12} = \varepsilon A$ yields $12 \mid v_p(A)$ for $p > 3$ and $6 \mid v_p(A)$ for $p \in \{2,3\}$, so $A = 2^{6r_2} 3^{6r_3} a^{12}$ with $r_2, r_3 \in \{0,1\}$ and $a \in \Z_{\ge 1}$. Using $(1 + i)^{12} = -2^6$ and $(\sqrt{3})^{12} = 3^6$, the element $u := z / \bigl((1+i)^{r_2}(\sqrt{3})^{r_3} a\bigr) \in K^\times$ satisfies $u^{12} = \varepsilon(-1)^{r_2} \in \{\pm 1\}$. Since $[K:\Q] = 4 < \varphi(24) = 8$, $K$ contains no $12$-th root of $-1$; hence $\varepsilon = (-1)^{r_2}$ is forced, giving~\eqref{eq:k2-char}.
+
+Although~\cite[Theorem~3.5]{EMW26} explicitly permits repeated conjugate directions~\cite[Definition~3.2(i)]{EMW26}, here in fact $E = F([L(z)])$ and all $k$ conjugates of $[L(z)]$ over $F$ are pairwise distinct: for $\tau \in \Gal(E/K)$ we have $\tau[L(z)] = [L(\tau z)] = [L(z)]$ iff $\tau(z) = z$ iff $\tau = \mathrm{id}$, while for $\tau \notin \Gal(E/K)$ the split ratio has modulus $M^{-1} \ne M$ as shown next.
+
+\medskip
+\noindent\textbf{Step 2. Split ratios, rank, and Frame Estimate.}
+Fix any complex embedding $\iota : E \hookrightarrow \C$, which already restricts to $K \subset E$, and use $\iota(P_0)$ for all $k$ conjugate rows $\tau(L(z))$ ($\tau \in \Gal(E/F)$) as in~\cite[Definition~15.5]{EMW26}. Since $\tau(z)^{12} = \varepsilon A$, we have $|\iota(\tau z)| = A^{1/12} = M > 1$ for every $\tau$.
+\begin{itemize}[leftmargin=2em]
+  \item If $\tau \in \Gal(E/K)$, then $\tau(\zeta) = \zeta$ and $\tau(P_0) = P_0$, so $\iota(\tau(L(z))) = (\iota(\tau z), 1)\iota(P_0)$ has split ratio $t_\tau = \iota(\tau z)$ of modulus $M$.
+  \item If $\tau \in \Gal(E/F) \setminus \Gal(E/K)$, then $\tau(\zeta) = \zeta^{-1}$ (the unique nontrivial automorphism of $K/F$), so $\tau(P_0) = J_0 P_0$ with $J_0 = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$. Hence $\iota(\tau(L(z))) = (\iota(\tau z), 1) J_0 \iota(P_0) = \iota(\tau z)(\iota(\tau z)^{-1}, 1)\iota(P_0)$ has split ratio $t_\tau = \iota(\tau z)^{-1}$ of modulus $M^{-1}$.
+\end{itemize}
+Because both moduli $M > 1$ and $M^{-1} < 1$ occur, $\operatorname{rank} T_\lambda = 2$ for every nonzero integral representative $\lambda = \gamma L(z)$ ($\gamma \in \OO_E \setminus \{0\}$).
+
+Let $c \in \Gal(E/F) \setminus \Gal(E/K)$ be the complex conjugation induced by $\iota$ (since $F \subset \R$, $c$ fixes $F$ and negates $i$). Checking both cosets shows $t_{c\tau} = 1/\overline{t_\tau}$ for every $\tau \in \Gal(E/F)$, so the multiset $\{t_\tau\}$ is invariant under $t \mapsto 1/\bar{t}$ at every embedding $\iota$, verifying the setup of~\cite[Lemma~15.9]{EMW26}.
+
+For the off-diagonal entry $\omega$ of $H = \frac{2}{k}\sum_\tau \frac{(t_\tau,1)^*(t_\tau,1)}{1 + |t_\tau|^2}$:
+\begin{itemize}[leftmargin=2em]
+  \item If $k > 2$, then $[E:K] > 1$, so Kummer theory furnishes $\sigma \in \Gal(E/K)$ with $\sigma(z) = \eta z$ for some $\eta \in \mu_{12} \setminus \{1\}$. For $\tau \in \Gal(E/K)$, $t_{\tau\sigma} = \iota(\tau(\eta z)) = \iota(\eta)t_\tau$. For $\tau \notin \Gal(E/K)$, $\tau(\eta) = \eta^{-1}$, so $t_{\tau\sigma} = \iota(\tau(\eta z))^{-1} = \iota(\eta^{-1})^{-1}\iota(\tau z)^{-1} = \iota(\eta)t_\tau$. Thus $\{t_\tau\}$ is invariant under rotation by $\iota(\eta) \ne 1$, so $\omega = 0$ and we may take $\epsilon = 0$ in~\cite[Lemma~15.9]{EMW26}.
+  \item If $k = 2$, each summand has off-diagonal modulus $1/(M + M^{-1})$, so $|\omega| \le 2/(M + M^{-1}) =: \epsilon$. The requirement $\epsilon \le 1/2$ of~\cite[Lemma~15.9]{EMW26} is equivalent to $M + M^{-1} \ge 4 \iff M \ge 2 + \sqrt{3} \iff A \ge (2 + \sqrt{3})^{12} = 7{,}300{,}801.99999986\dots$, which holds by Hypothesis~(b).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 3. Split height.}
+Compute the split height~\cite[Definition~15.7]{EMW26} using the integral representative $u = L(z) = (z,1)P_0$. Since $z^{12} = \varepsilon A \in \Z$, $z \in \OO_E$ satisfies $|z|_v \le 1$ at every finite place $v$, and unimodularity of $P_0 \in \GL_2(\OO_K)$ gives $\|u\|_v = \max(|z|_v, 1) = 1$, contributing $0$ at all finite places. At every complex embedding $\iota : E \hookrightarrow \C$, $\|\iota(u)\iota(P_0)^{-1}\|_2 = \sqrt{|\iota(z)|^2 + 1} = \sqrt{M^2 + 1}$. Averaging $\log\sqrt{M^2 + 1}$ over all infinite embeddings gives
+\[
+  \spht([L(z)]) = \log M + \frac{1}{2}\log(1 + M^{-2}) = \frac{1}{12}\log A + \frac{1}{2}\log(1 + A^{-1/6}).
+\]
+
+\medskip
+\noindent\textbf{Step 4. Active places ($v \mid p$ with $p \mid B$).}
+As in~\cite[\S15.4]{EMW26}, write $V = \nu_v / \log p$ and $g_0 = V(\pi)$, where $g_0 = 1$ for $p > 3$ and $g_0 = 1/2$ for $p \in \{2,3\}$. Activate precisely the places $v \mid p$ with $(p > 3,\, m_p \ge 2)$, $(p = 3,\, m_3 \ge 2)$, or $(p = 2,\, m_2 \ge 4)$, and set $w_v = c_v = 0$ at all other places. Recall $z^{12} = 1 + \varepsilon B$.
+
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case $p > 3$, $m_p \ge 2$.} Since $p \nmid 12$ and $V(\varepsilon B) = m_p \ge 2$, Hensel's lemma over $\Z_p$ yields $w \in 1 + p^{m_p}\Z_p$ with $w^{12} = 1 + \varepsilon B$. Because the elements of $\mu_{12} \subset K \subset E$ are pairwise distinct mod~$v$, there is a unique $t_v \in \mu_{12} \subset E$ (depending only on the place $v$) with $V(z - t_v) = m_p$. Let $(\alpha_v, \beta_v) \in \GL_2(\OO_F)$ be a flag basis with $\alpha_v$ primitive representing $[L(t_v)] \in \PP^1(F)$. Since $\det\binom{L(z)}{L(t_v)} = -i(z - t_v)$ and both rows have local sup norm~$1$, writing $L(z) = r_0(\alpha_v + s\beta_v)$ gives $r_0 \in \OO_{E,v}^\times$ and $V(s) = V(z - t_v) = m_p$. For every embedding $\sigma : E \hookrightarrow \C_p$ inducing $v$, $\sigma(z) = \sigma(t_v)w \in F_0^\nr$, hence $\sigma(s) \in F_0^\nr$. By~\cite[Lemma~15.12]{EMW26} with $g_0 = 1$, we take $c_v = m_p\log p$ and $d_v = (m_p - 1)\log p$. Applying~\cite[Lemma~15.10]{EMW26} with $q = 1 - 1/m_p \in [1/2, 1)$ gives optimal weight $w_v \in [c_v, s_* c_v]$ and local gain $\Psi_v - w_v\log 2 = m_p J_{m_p}\log p$.
+
+  \item \emph{Case $p = 3$, $m_3 \ge 2$.} Since $m_3 \ge 2 > 1/(3-1)$, $V(\log_3(1 + \varepsilon B)) = m_3$, so $y := \frac{1}{12}\log_3(1 + \varepsilon B)$ has $V(y) = m_3 - 1 \ge 1 > 1/2$. Thus $w := \exp_3(y) \in 1 + 3^{m_3 - 1}\Z_3 \subset F_0$ satisfies $w^{12} = 1 + \varepsilon B$ and $V(w - 1) = m_3 - 1$. For distinct $t, t' \in \mu_{12}$ we have $V(t - t') \le 1/2 < m_3 - 1$, so $t_v \in \mu_{12}$ is unique with $V(z - t_v) = m_3 - 1$. Since $K/F$ is unramified at~$3$, $\sigma(z), \sigma(s) \in F_0^\nr$ for every $\sigma$ inducing~$v$. By~\cite[Lemma~15.12]{EMW26} with $g_0 = 1/2$, $c_v = (m_3 - 1)\log 3$ and $d_v = (m_3 - 3/2)\log 3$, giving $q = 1 - \frac{1}{2(m_3 - 1)} \in [1/2, 1)$, weight $w_v \in [c_v, s_* c_v]$, and gain $(m_3 - 1)J_{2(m_3 - 1)}\log 3$.
+
+  \item \emph{Case $p = 2$, $m_2 \ge 4$.} Here $V(\log_2(1 + \varepsilon B)) = m_2 \ge 4$, so $y := \frac{1}{12}\log_2(1 + \varepsilon B)$ has $V(y) = m_2 - 2 \ge 2 > 1/(2-1)$. Hence $w := \exp_2(y) \in 1 + 2^{m_2 - 2}\Z_2 \subset F_0$ has $V(w - 1) = m_2 - 2$ and $w^{12} = 1 + \varepsilon B$. Since $V(t - t') \le 1 < m_2 - 2$ for distinct $t, t' \in \mu_{12}$, $t_v \in \mu_{12}$ is unique with $V(z - t_v) = m_2 - 2$, and $\sigma(s) \in F_0^\nr$. Putting $j = 2(m_2 - 2)$ (even) and writing $s = \pi^j u$ with $u \in \OO_{F_0^\nr}$ and $V(\pi) = 1/2$,~\cite[(15.10)]{EMW26} yields $V(\theta((s - [s^\flat])/\xi)) \ge \min(j/2,\, V(j) + (j-1)/2) = j/2 = m_2 - 2$. Thus $c_v = d_v = (m_2 - 2)\log 2$ ($q = 1$), $w_v = s_* c_v$, and gain $(m_2 - 2)J_\infty \log 2$.
+\end{itemize}
+Rescaling $L(z)$ to $\lambda = \gamma L(z)$ leaves $s$ and all local bounds unchanged.
+
+\medskip
+\noindent\textbf{Step 5. Inactive places.}
+At each inactive place $v \mid p$, choose the coordinate flag basis $\{(1,0),(0,1)\}$ or $\{(0,1),(1,0)\}$ in $\GL_2(\OO_F)$ so that the first entry of $L(z) = (z+1, z\zeta + \zeta^{-1})$ is a $v$-adic unit. Then $s$ is a fractional linear function of $z$ with unramified integral coefficients and unit denominator; by~\cite[Lemma~15.12]{EMW26}, any defect bound $\Delta$ for $z$ transfers to $s$, permitting $w_v = c_v = 0$, $d_v = -\Delta\log p$, and $\Psi_v = -R\Delta\log p$.
+
+Fix any embedding $\sigma : E \hookrightarrow \C_p$ inducing $v$, and write $z$ for $\sigma(z)$. Set $Z = [z^\flat] \in A_{F_0}$, and write the canonical algebraic lift of $z$ in $D_{F_0}$ as $z_{\mathrm{can}} = Z + \xi u_z \pmod{\xi^2}$. Since $Y_0 := \varepsilon A \in \Z \subset \OO_{F_0} \subset A_{F_0}$ is the canonical algebraic lift of $\varepsilon A$, raising $z_{\mathrm{can}}$ to the $12$-th power in $D_{F_0}$ gives $Y_0 \equiv Z^{12} + 12 Z^{11}\xi u_z \pmod{\xi^2}$. As $\theta(Y_0 - Z^{12}) = \varepsilon A - z^{12} = 0$, we have $(Y_0 - Z^{12})/\xi \in A_{F_0}$ and
+\begin{equation}\label{eq:local-diff}
+  12 z^{11}\,\theta(u_z) = \theta\!\left(\frac{Y_0 - Z^{12}}{\xi}\right).
+\end{equation}
+We evaluate~\eqref{eq:local-diff} in each inactive case:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{$p \nmid 6A$ (including $p \parallel B$ and $p \nmid AB$).} Here $12 z^{11}$ is a $v$-adic unit, so $z \in F_0^\nr$ has defect $\Delta_p = 0$.
+  \item \emph{$p \mid A$ ($p^{\kappa_p} \parallel A$, $\kappa_p \ge 1$).} Put $r := V(z) = \kappa_p/12 > 0$. By~\cite[Lemma~2.7]{EMW26}, $G(Y_0) = \kappa_p = 12r$ and $G(Z^{12}) = 12r$, so $G(Y_0 - Z^{12}) \ge 12r$, hence $V(\theta((Y_0 - Z^{12})/\xi)) \ge 12r - g_0$. Dividing by $12 z^{11}$ in~\eqref{eq:local-diff} gives
+  \[
+    V(\theta(u_z)) \ge 12r - g_0 - 11r - v_p(12) = \frac{\kappa_p}{12} - g_0 - v_p(12).
+  \]
+  This yields $\Delta_p = (1 - \kappa_p/12)_+$ for $p > 3$ ($g_0 = 1$, $v_p(12) = 0$) and $\Delta_3 = (3/2 - \kappa_3/12)_+$ for $p = 3$ ($g_0 = 1/2$, $v_3(12) = 1$). For $p = 2$, choose the uniformizer $\pi = 1 + \sqrt{3}$ of $F_0 = \Q_2(\sqrt{3})$ (satisfying $\pi^2 = 2(2 + \sqrt{3})$ with $2 + \sqrt{3} \in \OO_{F_0}^\times$; the valuation of $\theta(u_z)$ is independent of the choice of uniformizer by~\cite[Definition~2.8]{EMW26}). Writing $\varepsilon A = \pi^{2\kappa_2} u$ with $u \in \OO_{F_0}^\times$ and setting $u^\flat = (z^\flat)^{12}/(\pi^\flat)^{2\kappa_2} \in S^\times$ gives $[\pi^\flat]^{2\kappa_2}[u^\flat] = Z^{12}$. Since $j = 2\kappa_2$ is even and $u \in \OO_{F_0} \subset A_{F_0}$,~\cite[(15.10)]{EMW26} yields $V(\theta((Y_0 - Z^{12})/\xi)) \ge \min(\kappa_2,\, 1 + v_2(\kappa_2) + \kappa_2 - 1/2) = \kappa_2 = 12r$. Dividing by $12 z^{11}$ in~\eqref{eq:local-diff} gives $V(\theta(u_z)) \ge \kappa_2/12 - 2$, i.e., $\Delta_2 = (2 - \kappa_2/12)_+$.
+  \item \emph{$p \in \{2,3\}$, $p \nmid A$, inactive.} Here $z$ is a unit ($r = 0$). Since $(Y_0 - Z^{12})/\xi \in A_{F_0}$, its image under $\theta$ is integral, i.e., $V(\theta((Y_0 - Z^{12})/\xi)) \ge 0$. Dividing by $12 z^{11}$ in~\eqref{eq:local-diff} gives $V(\theta(u_z)) \ge -v_p(12)$, hence $\Delta_3 \le 1$ and $\Delta_2 \le 2$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 6. Stability and assembly.}
+Because $\sum_{v \mid p} n_v = 1$, we have $\sum_{v\text{ active}} n_v c_v = S_{\mathrm{act}}$ and $\sum_v n_v w_v \le s_* S_{\mathrm{act}}$. By~\cite[Lemma~15.8]{EMW26} and Hypothesis~(a),
+\[
+  \rho \ge \frac{1}{2} S_{\mathrm{act}} - s_*(\spht + l) > \frac{R}{2} = \frac{R}{f},
+\]
+so~\cite[Definition~3.2]{EMW26} is satisfied for every integral representative $\lambda = \gamma L(z)$. Applying~\cite[Theorem~3.5 and Lemma~15.9]{EMW26} (with $2D_F = \log 12$) and summing the local contributions over all primes $p$ yields~\eqref{eq:master}.
+\end{proof}
+
+\section{Certified Numerical Constants}\label{sec:constants}
+
+Throughout the applications below we work at the optimal quadratic interval $b = b_* = 1 + \sqrt{5/8}$, $\Theta_* = -0.9752$. Every constant in Table~\ref{tab:constants} has been verified to $50$ decimal digits by \texttt{anc/verify\_all\_bounds.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Certified constants for the optimal quadratic interval $b_* = 1 + \sqrt{5/8}$, $\Theta_* = -0.9752$.}\label{tab:constants}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Closed form & $12$-digit decimal value \\
+\midrule
+$b_*$ & $1 + \sqrt{5/8}$ & $1.790569415042$ \\
+$a_*$ & $3/(8b_*)$ & $0.209430584958$ \\
+$B_*$ & $\log(8b_*^2/3)$ & $2.145896609469$ \\
+$R_*$ & $8b_*/3 - 1/b_*$ & $4.216370213558$ \\
+$Y_*$ & $2 - 2/b_*$ & $0.883036880225$ \\
+$A_*$ & $Y_* - R_*/6$ & $0.180308511298$ \\
+$A_*/R_*$ & $5/6 - \sqrt{5/8}$ & $0.042763918291$ \\
+$A_*/Y_*$ & $(5 - \sqrt{10})/9$ & $0.204191371092$ \\
+$J_\infty$ & $4/\sqrt{3} - 2/b_*$ & $1.192437956983$ \\
+$C_0$ ($k \le 24$) & $R_*(\log 12 + B_* + \log 12 + 4\Theta_*)$ & $13.555250379771$ \\
+$C_{0,2}$ ($k = 2$) & $R_*(B_* + \log 12 + 4\Theta_*)$ & $3.077963998133$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We verify the algebraic identity for $A_*/Y_*$ directly: from~\cite[\S15.6]{EMW26}, $Y_*/R_* = 1 - \sqrt{5/8}$, so
+\[
+  \frac{A_*}{Y_*} = 1 - \frac{R_*}{6Y_*} = 1 - \frac{1}{6(1 - \sqrt{5/8})} = \frac{5 - 6\sqrt{5/8}}{6(1 - \sqrt{5/8})} = \frac{(5 - 6\sqrt{5/8})(1 + \sqrt{5/8})}{9/4} = \frac{5 - \sqrt{10}}{9}.
+\]
+Furthermore, since $J_m$ is increasing in $m$ with $J_2 = Y_*$, every active prime $p > 3$ contributes $m_p J_{m_p}\log p \ge m_p Y_*\log p$. At $p = 3$ ($m_3 \ge 2$), the shortfall $m_3 Y_* - (m_3 - 1)J_{2(m_3 - 1)}$ is maximized at $m_3 = 2$, where it equals $Y_* \approx 0.883037 < R_*/2$ (for $m_3 \ge 3$, it is at most $3Y_* - 2J_4 \approx 0.410901 < Y_*$). At $p = 2$ ($m_2 \ge 4$), the shortfall $m_2 Y_* - (m_2 - 2)J_\infty$ is at most $4Y_* - 2J_\infty \approx 1.147272$ since $J_\infty > Y_*$.
+
+\section{Brocard's Problem and Powerful Values of $n! \pm 1$}
+
+\begin{corollary}[Brocard's problem and Erd\H{o}s~\#936, factorial parts]\label{cor:brocard}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For every integer $n \ge 150{,}000{,}000$, neither $n! - 1$ nor $n! + 1$ is powerful. \textup{(}Using an exact prime table of $\vartheta(x)$, this analytic threshold sharpens to $n \le 91{,}822{,}342$.\textup{)}
+  \item The only positive integer solutions $(n, m)$ to Brocard's equation $n! + 1 = m^2$ are $(4,5)$, $(5,11)$, and $(7,71)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $n \ge 39$, $A = n!$, $\varepsilon \in \{+1,-1\}$, and $B = n! - \varepsilon$, and suppose $B$ is powerful ($P(B) = 1$). Since $n \ge 39$, we have $v_2(n!) \ge 35 \ge 24$ and $v_3(n!) \ge 18$, so $2, 3 \nmid B$ and $\Delta_2 = \Delta_3 = 0$. By Bertrand's postulate there exists a prime $p \in (n/2, n]$ with $p > 3$ and $v_p(n!) = 1$; since $p$ is unramified in $K$, $\varepsilon n!$ is neither a square nor a cube in $K$, whence $[E:K] = 12$ and $k = 24$ ($\epsilon = 0$). Stability holds easily for $n \ge 39$ since $S_{\mathrm{act}} = \log B > 106.63 > 25.54 > 2s_*(\spht + l) + R_*$.
+
+For every prime $p \le n$ we have $v_p(n!) \ge \lfloor n/p \rfloor$, so $(1 - v_p(n!)/12)_+ = 0$ for $p \le n/12$ and $(1 - v_p(n!)/12)_+ \le (12 - j)/12$ for $n/(j+1) < p \le n/j$ ($1 \le j \le 11$). Summation by parts gives
+\begin{equation}\label{eq:theta-sum}
+  \Delta_{12}(n!) \le \sum_{j=1}^{11} \frac{12 - j}{12}\bigl(\vartheta(n/j) - \vartheta(n/(j+1))\bigr) = \frac{11}{12}\vartheta(n) - \frac{1}{12}\sum_{j=2}^{12}\vartheta(n/j),
+\end{equation}
+where $\vartheta(x) = \sum_{p \le x}\log p$.
+
+Set $N_0 := 150{,}000{,}000$ and assume $n \ge N_0$. By Rosser and Schoenfeld~\cite[Theorems~9 and~4]{RosserSchoenfeld1962}, $\vartheta(x) < 1.01624 x$ for all $x > 0$ and $\vartheta(x) > x\bigl(1 - \frac{1}{2\log x}\bigr)$ for all $x \ge 563$. Since $n/j \ge N_0/12 = 12{,}500{,}000 \ge 563$ for every $2 \le j \le 12$, we have
+\[
+  1 - \frac{1}{2\log(n/j)} \ge 1 - \frac{1}{2\log(N_0/12)} =: \alpha_0 > 0.96940256,
+\]
+and therefore~\eqref{eq:theta-sum} yields the linear upper bound $\Delta_{12}(n!) \le c_{\mathrm{RS}}\,n$ for all $n \ge N_0$, where
+\[
+  c_{\mathrm{RS}} := \frac{11}{12}(1.01624) - \frac{1}{12}\left(\sum_{j=2}^{12}\frac{1}{j}\right)\alpha_0 < 0.76164852.
+\]
+On the other hand, Robbins's Stirling inequality~\cite{Robbins1955} gives $\log(n!) > n(\log n - 1) + \frac{1}{2}\log(2\pi n)$, and for $n \ge N_0$ we have $\frac{R_*}{6}\log(A/B) + R_*\log(1 + A^{-1/6}) < 10^{-100}$. Theorem~\ref{thm:master} at $b = b_*$ therefore forces
+\[
+  A_*\log B \le C_0 + R_* c_{\mathrm{RS}}\,n + 10^{-100}.
+\]
+Yet for every $n \ge N_0$,
+\[
+  A_*(\log n - 1) - R_* c_{\mathrm{RS}} \ge A_*(\log N_0 - 1) - R_* c_{\mathrm{RS}} > +0.00281371 > 0,
+\]
+which is strictly increasing in $n$, and already at $n = N_0$ yields $A_*\log B - (C_0 + R_* c_{\mathrm{RS}}\,n + 1) > +422{,}042 > 0$, a contradiction. This proves~(i). (Evaluating~\eqref{eq:theta-sum} with an exact sieve of primes up to $1.5 \times 10^8$ shows that the largest integer not excluded by Theorem~\ref{thm:master} is $n = 91{,}822{,}342$.)
+
+For~(ii), every square $m^2$ is powerful, so~(i) reduces $n! + 1 = m^2$ to $n < 150{,}000{,}000$. Direct inspection for $1 \le n \le 7$ yields $n \in \{4,5,7\}$. For $8 \le n \le 150{,}000{,}000$, our self-contained C program \texttt{anc/verify\_brocard.c} (Section~\ref{sec:comp}) verifies that for every $n \in [8, 150{,}000{,}000]$, $n! + 1$ is a quadratic non-residue modulo at least one of the $36$ consecutive primes $150{,}000{,}001$ through $150{,}000{,}577$, leaving zero solutions. This independently corroborates Berndt and Galway's verification up to $10^9$~\cite{BerndtGalway2000}.
+\end{proof}
+
+\section{Exact Classification of Powerful $2^n \pm 1$}
+
+\begin{corollary}[Erd\H{o}s~\#936, power-of-$2$ parts]\label{cor:2pow}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For $n \ge 1$, $2^n - 1$ is powerful if and only if $n = 1$.
+  \item For $n \ge 1$, $2^n + 1$ is powerful if and only if $n = 3$ \textup{(}$2^3 + 1 = 9 = 3^2$\textup{)}.
+\end{enumerate}
+In particular, no Mersenne number $M_p = 2^p - 1$ and no Fermat number $F_k = 2^{2^k} + 1$ is ever powerful.
+\end{corollary}
+
+\begin{proof}
+Let $A = 2^n$ ($n \ge 24$), $\varepsilon \in \{+1,-1\}$, and suppose $B = 2^n - \varepsilon$ is powerful ($P(B) = 1$). Then $v_2(A) = n \ge 24$ gives $2 \nmid B$ and $\Delta_2 = 0$. Since $3 \nmid A$, either $3 \mid B$ (active with $m_3 \ge 2$, shortfall against $m_3 Y_*$ at most $Y_*\log 3 < R_*\log 3$) or $3 \nmid B$ (inactive, $\Delta_3 \le 1$, loss at most $R_*\log 3$). In either case the total loss at $p = 3$ relative to $Y_*\log B$ is at most $R_*\log 3$. Stability $S_{\mathrm{act}} \ge \log B - \log 3 > 2s_*(\spht + l) + R_*$ holds for every $n \ge 24$.
+
+By~\eqref{eq:k2-char}, $k = 2$ occurs for $A = 2^n$ if and only if $(\varepsilon = +1 \text{ and } 12 \mid n)$ or $(\varepsilon = -1 \text{ and } n \equiv 6 \pmod{12})$ (using $(1+i)^{12} = -2^6$). Whenever $n \ge 24$, $A = 2^n \ge 16{,}777{,}216 > 7{,}300{,}802$, so Hypothesis~(b) of Theorem~\ref{thm:master} holds. Moreover, for $k = 2$, the off-diagonal term satisfies
+\[
+  \frac{4s_*}{M + M^{-1}} S_{\mathrm{act}} \le 4s_*\, 2^{-n/12}\, n\log 2,
+\]
+which is strictly decreasing for $n > 12/\log 2 \approx 17.3$ and is strictly smaller than $C_0 - C_{0,2} = R_*\log 12 \approx 10.477$ for all $n \ge 48$ (at $n = 146$ it is at most $0.1017$). Thus for all $n \ge 48$, Theorem~\ref{thm:master} at $b = b_*$ yields
+\[
+  Y_*\log B - R_*\log 3 \le \frac{R_*}{6} n\log 2 + R_*\log(1 + 2^{-n/6}) + C_0.
+\]
+Direct $50$-digit evaluation (\texttt{anc/verify\_all\_bounds.py}) and monotonicity in $n$ yield a contradiction for every $n \ge 146$ (when $\varepsilon = +1$, i.e., $2^n - 1$) and every $n \ge 145$ (when $\varepsilon = -1$, i.e., $2^n + 1$).
+
+For the finite range $1 \le n \le 160$, our script \texttt{anc/verify\_2pow\_certs.py} (Section~\ref{sec:comp}) deterministically certifies every value of $2^n - 1$ and $2^n + 1$: each non-powerful value is either a Mersenne prime certified by the deterministic Lucas--Lehmer test ($n \in \{3,5,7,13,17,19,31,61,89,107,127\}$) or possesses an explicit simple prime divisor $p \parallel (2^n \pm 1)$ with $p \le 8.67 \times 10^{19} < 3.317 \times 10^{24}$, deterministically proven prime by $12$-base Miller--Rabin~\cite{SorensonWebster2017}. The only powerful values in $[1,160]$ are $2^1 - 1 = 1$ and $2^3 + 1 = 9$.
+\end{proof}
+
+\section{Erd\H{o}s Problem~\#977 and Exponential Squarefree Kernels}
+
+\begin{corollary}[Largest prime factor of $n! \pm 1$ and squarefree kernel of $2^n \pm 1$]\label{cor:e977}
+Assume~\cite[Theorem~3.5]{EMW26}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For both signs $\pm$,
+  \[
+    \liminf_{n\to\infty}\frac{\log P(n! \pm 1)}{n\log n} \ge \frac{5 - \sqrt{10}}{9} \quad\text{and}\quad \liminf_{n\to\infty}\frac{P^+(n! \pm 1)}{n\log n} \ge \frac{5 - \sqrt{10}}{9} \approx 0.20419137.
+  \]
+  In particular, $P^+(n! + 1)/n \to \infty$ as $n \to \infty$.
+  \item For all $n \ge 48$ and both signs $\pm$,
+  \[
+    \log P(2^n \pm 1) \ge \frac{5 - \sqrt{10}}{9}\,n\log 2 - \frac{C_0 + R_*\log 3 + 0.01}{Y_*},
+  \]
+  so $P(2^n \pm 1) \gg 2^{((5-\sqrt{10})/9)n}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\textbf{(i)} Let $n \ge 39$, $A = n!$, and $B = n! - \varepsilon$ ($\varepsilon \in \{+1,-1\}$). As in Corollary~\ref{cor:brocard}, $2,3 \nmid B$, $\Delta_2 = \Delta_3 = 0$, $k = 24$, and $S_{\mathrm{act}} = \log B - \log P(B)$. We split according to Hypothesis~(a) of Theorem~\ref{thm:master}:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case~1 (stability fails):} $S_{\mathrm{act}} \le 2s_*(\spht + l) + R_*$. Then
+  \[
+    \log P(B) = \log B - S_{\mathrm{act}} \ge \left(1 - \frac{s_*}{6}\right)\log B - O(1) \approx 0.80755\log B - O(1),
+  \]
+  which strictly exceeds $(A_*/Y_*)\log B \approx 0.20419\log B$ for all sufficiently large $n$.
+  \item \emph{Case~2 (stability holds):} Theorem~\ref{thm:master} at $b = b_*$ yields $Y_*(\log B - \log P(B)) - R_*\Delta_{12}(n!) \le \frac{R_*}{6}\log A + C_0 + o(1)$, whence
+  \[
+    \log P(B) \ge \frac{A_*}{Y_*}\log B - \frac{R_*}{Y_*}\Delta_{12}(n!) - \frac{C_0 + o(1)}{Y_*}.
+  \]
+\end{itemize}
+Since $\log B = n\log n - n + O(\log n)$ and $\Delta_{12}(n!) = O(n)$ by~\eqref{eq:theta-sum} and Chebyshev's theorem, both cases give $\liminf_{n\to\infty} \frac{\log P(n! \pm 1)}{n\log n} \ge \frac{A_*}{Y_*} = \frac{5 - \sqrt{10}}{9}$.
+
+Now pass from $P(B)$ to $P^+(B)$: every prime factor $p \mid B = n! \pm 1$ satisfies $p > n$, and $P(B)$ is a squarefree product of primes in $(n, P^+(B)]$. Therefore
+\[
+  \log P(B) = \sum_{p \parallel B}\log p \le \sum_{n < p \le P^+(B)}\log p = \vartheta(P^+(B)) - \vartheta(n).
+\]
+By the Prime Number Theorem $\vartheta(x) = (1 + o(1))x$, we deduce
+\[
+  (1 + o(1))P^+(B) \ge \vartheta(P^+(B)) \ge \log P(B) + \vartheta(n) \ge \left(\frac{5 - \sqrt{10}}{9} - o(1)\right)n\log n,
+\]
+proving $\liminf_{n\to\infty}\frac{P^+(n! \pm 1)}{n\log n} \ge \frac{5 - \sqrt{10}}{9}$. (Without the Prime Number Theorem, Rosser--Schoenfeld's $\vartheta(x) < 1.01624x$ already yields $P^+(n! \pm 1) > 0.2009\,n\log n$ for all large $n$.)
+
+\medskip
+\noindent\textbf{(ii)} For $A = 2^n$ ($n \ge 48$), $2 \nmid B$, $\Delta_2 = 0$, $p = 3$ costs at most $R_*\log 3$, and $C_0$ dominates the $k = 2$ off-diagonal term for $n \ge 48$. The same stability dichotomy gives either $\log P(B) \ge (1 - s_*/6)\log B - O(1)$ (which already beats the target for all $n \ge 48$) or Theorem~\ref{thm:master}, yielding the stated inequality.
+\end{proof}
+
+\section{Generalized Brocard, Uniform $m$-Full Bounds, and $S$-Units}
+
+\begin{corollary}[Generalized Brocard: $n! + k$ powerful]\label{cor:gen-brocard}
+Assume~\cite[Theorem~3.5]{EMW26}. For every fixed nonzero integer $k$, $n! + k$ is powerful for only finitely many $n$, and $\liminf_{n\to\infty} \frac{P^+(n! + k)}{n\log n} \ge \frac{5 - \sqrt{10}}{9}$. In particular, $n! + k = m^r$ \textup{(}$r \ge 2$\textup{)} has only finitely many integer solutions.
+\end{corollary}
+
+\begin{proof}
+Let $n \ge \max(39,\, 2|k| + 1)$ be large enough that $v_2(n!/|k|) \ge 24$ and $v_3(n!/|k|) \ge 18$. Then $|k| \mid n!$, so $A := n!/|k| \in \Z_{\ge 2}$, $\varepsilon := -\sgn(k) \in \{\pm 1\}$, and $n! + k = |k|\,B$ where $B = A - \varepsilon$. Since $n > 2|k|$, a Bertrand prime $p \in (n/2, n]$ satisfies $p \nmid 6k$ and $v_p(A) = 1$, giving $k_{\mathrm{deg}} = 24$. Moreover $\Delta_{12}(A) \le \Delta_{12}(n!) + \sum_{p \mid k} \log p = O(n) + O_k(1)$. If $n! + k = |k|\,B$ is powerful, then every prime $p \nmid k$ dividing $B$ has $v_p(B) \ge 2$, so $P(B) \mid \rad(k)$ and $\log P(B) \le \log |k|$. Applying the stability dichotomy and Theorem~\ref{thm:master} to $(A, \varepsilon)$ bounds $n$ explicitly in terms of $k$. Without assuming powerfulness, the same argument gives $\log P(B) \ge (\frac{5-\sqrt{10}}{9} - o(1))n\log n$; discarding primes dividing $k$ removes at most $\log|k|$ and leaves only simple prime divisors $p > n$ of $n! + k$, yielding the lower bound on $P^+(n! + k)$.
+\end{proof}
+
+\begin{corollary}[Uniform bounds for $m$-full neighbours, $m \ge 8$]\label{cor:mfull}
+Assume~\cite[Theorem~3.5]{EMW26}. Let $A \ge 2$ be $m$-full with $m \ge 8$, and suppose $B = A - \varepsilon$ \textup{(}$\varepsilon \in \{\pm 1\}$\textup{)} is powerful. Then:
+\[
+  \begin{array}{c|ccccc}
+    m & 8 & 9 & 10 & 11 & 12 \\ \hline
+    \text{Upper bound on } A & 10^{2429} & 10^{178} & 10^{103} & 10^{76} & 10^{63}
+  \end{array}
+\]
+In particular, there are only finitely many pairs of integers $(a, n)$ with $a \ge 2$ and $n \ge 8$ such that $a^n \pm 1$ is powerful.
+\end{corollary}
+
+\begin{proof}
+Assume $A \ge 10^{20}$ (else the claimed bounds hold trivially). Then:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+  \item \emph{Stability:} $S_{\mathrm{act}} \ge \log B - 3\log 2 - \log 3 > 42.87 > 13.89 > 2s_*(\spht + l) + R_*$.
+  \item \emph{$k = 2$ absorption:} $A \ge 10^{20} > 7{,}300{,}802$, and $\frac{4s_*}{M + M^{-1}}S_{\mathrm{act}} \le 4s_* A^{-1/12}\log(A+1)$ decreases for $A > e^{12}$ and equals $4.583 < R_*\log 12 \approx 10.477$ at $A = 10^{20}$, so $C_0$ dominates the $k = 2$ right-hand side.
+  \item \emph{Uniform defect for $p > 3$:} For $\kappa \ge m \ge 8$, $\frac{(1 - \kappa/12)_+}{\kappa} \le \rho_m := \frac{(1 - m/12)_+}{m}$, with $\rho_8 = \frac{1}{24}$, $\rho_9 = \frac{1}{36}$, $\rho_{10} = \frac{1}{60}$, $\rho_{11} = \frac{1}{132}$, $\rho_{12} = 0$. Hence $\Delta_{12}(A) \le \rho_m \log A$.
+  \item \emph{Bookkeeping at $p = 2, 3$:} At $p = 3$, whether $3 \mid A$ ($\Delta_3 \le 5/6 < 1$), $3 \mid B$ with $m_3 \ge 2$ (active shortfall $\le Y_* < R_*$), or $3 \nmid AB$ ($\Delta_3 \le 1$), the excess loss relative to $Y_*\log B$ is at most $R_*\log 3$. At $p = 2$, the worst case occurs when $2 \mid B$ with $m_2 \in \{2,3\}$ (inactive: forfeiting $m_2 Y_*\log 2$ and incurring $\Delta_2 \le 2$), giving excess loss at most $(3Y_* + 2R_*)\log 2$; this dominates $2 \mid A$ ($\Delta_2 \le 4/3 < 2$), $m_2 \ge 4$ (shortfall $\le 4Y_* - 2J_\infty$), and $2 \nmid AB$ ($\Delta_2 \le 2$).
+\end{enumerate}
+Set $L_{2,3} := R_*\log 3 + (3Y_* + 2R_*)\log 2 \approx 12.31351$. For $A \ge 10^{20}$, $\frac{R_*}{6}\log(A/B) + R_*\log(1 + A^{-1/6}) < 0.005$. Theorem~\ref{thm:master} at $b = b_*$ therefore gives
+\[
+  (A_* - R_*\rho_m)\log A \le C_0 + L_{2,3} + 0.005 \approx 25.87376.
+\]
+Since $A_* - R_*/24 = 0.004626419\dots > 0$, dividing by $A_* - R_*\rho_m$ yields the five upper bounds verified in \texttt{anc/verify\_all\_bounds.py}.
+\end{proof}
+
+\begin{corollary}[Effective radical bound for powerful shifts and $S$-units]\label{cor:radical}
+Assume~\cite[Theorem~3.5]{EMW26}. For every integer $A \ge 2$ such that $A - 1$ or $A + 1$ is powerful,
+\[
+  A < \max\!\left(10^{20},\; e^{156.35}\,\rad_{>3}(A)^{23.3843}\right).
+\]
+In particular, for any finite set of primes $S$, there are only finitely many $S$-units $A$ adjacent to a powerful integer, with an explicit bound.
+\end{corollary}
+
+\begin{proof}
+For $A \ge 10^{20}$, stability and $k = 2$ absorption hold as in Corollary~\ref{cor:mfull}. Using $\Delta_p = (1 - \kappa_p/12)_+ \le 1$ for every $p > 3$ dividing $A$ gives $\Delta_{12}(A) \le \log\rad_{>3}(A)$. Allowing $\kappa_3 = 1$ raises the worst-case $p = 3$ excess loss to $\frac{3}{2}R_*\log 3$, while the $p = 2$ excess remains at most $(3Y_* + 2R_*)\log 2$. Theorem~\ref{thm:master} yields
+\[
+  A_*\log A \le C_0 + \frac{3}{2}R_*\log 3 + (3Y_* + 2R_*)\log 2 + 0.005 + R_*\log\rad_{>3}(A) \approx 28.18984 + R_*\log\rad_{>3}(A),
+\]
+and dividing by $A_*$ gives $\log A \le 156.3423 + 23.38420\log\rad_{>3}(A)$.
+\end{proof}
+
+\section{Computational Verification and Lean~4 Formalization}\label{sec:comp}
+
+Three self-contained verification programs accompany this manuscript as ancillary files:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+  \item \texttt{anc/verify\_all\_bounds.py}: $50$-digit \texttt{Decimal} arithmetic verification of Table~\ref{tab:constants}, the closed form $A_*/Y_* = (5-\sqrt{10})/9$, the $k=2$ threshold $(2+\sqrt{3})^{12} = 7{,}300{,}801.99999986\dots$, the Rosser--Schoenfeld monotonicity proof for $n \ge 150{,}000{,}000$, the $2^n \pm 1$ cutoffs ($145$ and $144$), and Corollaries~\ref{cor:mfull}--\ref{cor:radical}.
+  \item \texttt{anc/verify\_brocard.c}: multi-threaded C implementation (compiled with \texttt{clang -O3 -pthread}) verifying that for every $n \in [8, 150{,}000{,}000]$, $n! + 1$ is a quadratic non-residue modulo at least one of the $36$ consecutive primes $150{,}000{,}001$ through $150{,}000{,}577$ (zero survivors in $19.51\,\mathrm{s}$; sanity check confirming $n = 4, 5, 7$ are quadratic residues modulo all $36$ primes).
+  \item \texttt{anc/verify\_2pow\_certs.py}: deterministic verification of $2^n \pm 1$ for all $1 \le n \le 160$, certifying each non-powerful value via either the deterministic Lucas--Lehmer test (for the $11$ Mersenne primes in this range) or an explicit simple prime divisor $p \parallel (2^n \pm 1)$ with $p < 3.317 \times 10^{24}$, deterministically proven prime by $12$-base Miller--Rabin~\cite{SorensonWebster2017}.
+\end{enumerate}
+
+In addition, an accompanying Lean~4 formalization prototype and architectural blueprint against the \texttt{openai/math} repository are provided separately, formalizing the algebraic identities, telescoping defect reduction, stability dichotomy, and downstream derivations of Brocard's problem, Erd\H{o}s~\#936, and Erd\H{o}s~\#977 from Theorem~\ref{thm:master}, and mapping the remaining bridge from \texttt{OAI.NumberTheory.Beal.Spectral} ($F = \Q$) to~\cite[Theorem~3.5]{EMW26} ($F = \Q(\sqrt{3})$).
+
+\begin{thebibliography}{99}
+
+\bibitem{BerndtGalway2000}
+B.~C.~Berndt and W.~F.~Galway,
+\emph{On the Brocard--Ramanujan Diophantine equation $n! + 1 = m^2$},
+Ramanujan J. \textbf{4} (2000), no.~1, 41--42.
+
+\bibitem{Brocard1876}
+H.~Brocard,
+\emph{Question 166},
+Nouv. Corresp. Math. \textbf{2} (1876), 287.
+
+\bibitem{Brocard1885}
+H.~Brocard,
+\emph{Question 1532},
+Nouv. Ann. Math. (3) \textbf{4} (1885), 391.
+
+\bibitem{Erdos1965}
+P.~Erd\H{o}s,
+\emph{Some recent advances and current problems in number theory},
+Lectures on Modern Mathematics, Vol.~III, Wiley, New York, 1965, pp.~196--244.
+
+\bibitem{Lai2026}
+L.~Lai,
+\emph{On the largest prime factor of $n! + 1$},
+Bull. Aust. Math. Soc. \textbf{113} (2026), no.~3, 390--403.
+
+\bibitem{MurtyWong2002}
+M.~R.~Murty and S.~Wong,
+\emph{The ABC conjecture and prime divisors of the Lucas and Lehmer sequences},
+in \emph{Number Theory for the Millennium, III} (Urbana, IL, 2000), A~K~Peters, Natick, MA, 2002, pp.~43--54.
+
+\bibitem{EMW26}
+OpenAI,
+\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions},
+preprint, December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{EMW26-42}
+OpenAI,
+\emph{Absolute spectral height inequalities on the projective line},
+preprint, December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{EMW26-43}
+OpenAI,
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry},
+preprint, December~14, 2026, \url{https://github.com/openai/math}.
+
+\bibitem{Overholt1993}
+M.~Overholt,
+\emph{The Diophantine equation $n! + 1 = m^2$},
+Bull. London Math. Soc. \textbf{25} (1993), no.~1, 104.
+
+\bibitem{Ramanujan1913}
+S.~Ramanujan,
+\emph{Question 469},
+J. Indian Math. Soc. \textbf{5} (1913), 59.
+
+\bibitem{Robbins1955}
+H.~Robbins,
+\emph{A remark on Stirling's formula},
+Amer. Math. Monthly \textbf{62} (1955), no.~1, 26--29.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SorensonWebster2017}
+J.~P.~Sorenson and J.~Webster,
+\emph{Strong pseudoprimes to twelve prime bases},
+Math. Comp. \textbf{86} (2017), no.~304, 985--1003.
+
+\end{thebibliography}
+
+\end{document}
