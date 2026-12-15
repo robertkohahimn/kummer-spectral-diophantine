@@ -250,6 +250,16 @@ We verify the algebraic identity for $A_*/Y_*$ directly: from~\cite[\S15.6]{EMW2
 \]
 Furthermore, since $J_m$ is increasing in $m$ with $J_2 = Y_*$, every active prime $p > 3$ contributes $m_p J_{m_p}\log p \ge m_p Y_*\log p$. At $p = 3$ ($m_3 \ge 2$), the shortfall $m_3 Y_* - (m_3 - 1)J_{2(m_3 - 1)}$ is maximized at $m_3 = 2$, where it equals $Y_* \approx 0.883037 < R_*/2$ (for $m_3 \ge 3$, it is at most $3Y_* - 2J_4 \approx 0.410901 < Y_*$). At $p = 2$ ($m_2 \ge 4$), the shortfall $m_2 Y_* - (m_2 - 2)J_\infty$ is at most $4Y_* - 2J_\infty \approx 1.147272$ since $J_\infty > Y_*$.
 
+For verifying the stability hypothesis~(a) of Theorem~\ref{thm:master} uniformly over ranges $A \ge A_0$, write $x = \log A$ and set
+\[
+  T(x) := 2s_*\!\left(\frac{x}{12} + \frac{1}{2}\log(1 + e^{-x/6}) + \frac{1}{2}\log 2\right) + R_*, \qquad D(x) := \log(e^x - 1) - T(x).
+\]
+For every $x > 0$,
+\begin{equation}\label{eq:stab-deriv}
+  D'(x) = \frac{1}{1 - e^{-x}} - \frac{s_*}{6(1 + e^{-x/6})} > 1 - \frac{s_*}{6} > 0,
+\end{equation}
+so $D(x)$ is strictly increasing on $(0, \infty)$. Whenever $S_{\mathrm{act}} \ge \log(A - 1) - K$ for a constant $K \ge 0$, verifying $D(\log A_0) > K$ at the lower endpoint $A_0$ therefore establishes $S_{\mathrm{act}} > T(\log A) = 2s_*(\spht + l) + R_*$ for all $A \ge A_0$.
+
 \section{Brocard's Problem and Powerful Values of $n! \pm 1$}
 
 \begin{corollary}[Brocard's problem and Erd\H{o}s~\#936, factorial parts]\label{cor:brocard}
@@ -261,7 +271,7 @@ Assume~\cite[Theorem~3.5]{EMW26}.
 \end{corollary}
 
 \begin{proof}
-Let $n \ge 39$, $A = n!$, $\varepsilon \in \{+1,-1\}$, and $B = n! - \varepsilon$, and suppose $B$ is powerful ($P(B) = 1$). Since $n \ge 39$, we have $v_2(n!) \ge 35 \ge 24$ and $v_3(n!) \ge 18$, so $2, 3 \nmid B$ and $\Delta_2 = \Delta_3 = 0$. By Bertrand's postulate there exists a prime $p \in (n/2, n]$ with $p > 3$ and $v_p(n!) = 1$; since $p$ is unramified in $K$, $\varepsilon n!$ is neither a square nor a cube in $K$, whence $[E:K] = 12$ and $k = 24$ ($\epsilon = 0$). Stability holds easily for $n \ge 39$ since $S_{\mathrm{act}} = \log B > 106.63 > 25.54 > 2s_*(\spht + l) + R_*$.
+Let $n \ge 39$, $A = n!$, $\varepsilon \in \{+1,-1\}$, and $B = n! - \varepsilon$, and suppose $B$ is powerful ($P(B) = 1$). Since $n \ge 39$, we have $v_2(n!) \ge 35 \ge 24$ and $v_3(n!) \ge 18$, so $2, 3 \nmid B$ and $\Delta_2 = \Delta_3 = 0$. By Bertrand's postulate there exists a prime $p \in (n/2, n]$ with $p > 3$ and $v_p(n!) = 1$; since $p$ is unramified in $K$, $\varepsilon n!$ is neither a square nor a cube in $K$, whence $[E:K] = 12$ and $k = 24$ ($\epsilon = 0$). For stability, $S_{\mathrm{act}} = \log B \ge \log(A - 1)$, and at $x_0 = \log(39!)$ we have $D(x_0) > 106.63 - 25.54 = 81.09 > 0$; by~\eqref{eq:stab-deriv}, $S_{\mathrm{act}} > T(\log A)$ holds for every $n \ge 39$.
 
 For every prime $p \le n$ we have $v_p(n!) \ge \lfloor n/p \rfloor$, so $(1 - v_p(n!)/12)_+ = 0$ for $p \le n/12$ and $(1 - v_p(n!)/12)_+ \le (12 - j)/12$ for $n/(j+1) < p \le n/j$ ($1 \le j \le 11$). Summation by parts gives
 \begin{equation}\label{eq:theta-sum}
@@ -302,17 +312,17 @@ In particular, no Mersenne number $M_p = 2^p - 1$ and no Fermat number $F_k = 2^
 \end{corollary}
 
 \begin{proof}
-Let $A = 2^n$ ($n \ge 24$), $\varepsilon \in \{+1,-1\}$, and suppose $B = 2^n - \varepsilon$ is powerful ($P(B) = 1$). Then $v_2(A) = n \ge 24$ gives $2 \nmid B$ and $\Delta_2 = 0$. Since $3 \nmid A$, either $3 \mid B$ (active with $m_3 \ge 2$, shortfall against $m_3 Y_*$ at most $Y_*\log 3 < R_*\log 3$) or $3 \nmid B$ (inactive, $\Delta_3 \le 1$, loss at most $R_*\log 3$). In either case the total loss at $p = 3$ relative to $Y_*\log B$ is at most $R_*\log 3$. Stability $S_{\mathrm{act}} \ge \log B - \log 3 > 2s_*(\spht + l) + R_*$ holds for every $n \ge 24$.
+Let $A = 2^n$ ($n \ge 24$), $\varepsilon \in \{+1,-1\}$, and suppose $B = 2^n - \varepsilon$ is powerful ($P(B) = 1$). Then $v_2(A) = n \ge 24$ gives $2 \nmid B$ and $\Delta_2 = 0$. Since $3 \nmid A$, either $3 \mid B$ (active with $m_3 \ge 2$, shortfall against $m_3 Y_*$ at most $Y_*\log 3 < R_*\log 3$) or $3 \nmid B$ (inactive, $\Delta_3 \le 1$, loss at most $R_*\log 3$). In either case the total loss at $p = 3$ relative to $Y_*\log B$ is at most $R_*\log 3$. For stability, $S_{\mathrm{act}} \ge \log(2^n - 1) - \log 3$, and $D(24\log 2) - \log 3 > 7.22 > 0$, so~\eqref{eq:stab-deriv} gives stability for every $n \ge 24$.
 
 By~\eqref{eq:k2-char}, $k = 2$ occurs for $A = 2^n$ if and only if $(\varepsilon = +1 \text{ and } 12 \mid n)$ or $(\varepsilon = -1 \text{ and } n \equiv 6 \pmod{12})$ (using $(1+i)^{12} = -2^6$). Whenever $n \ge 24$, $A = 2^n \ge 16{,}777{,}216 > 7{,}300{,}802$, so Hypothesis~(b) of Theorem~\ref{thm:master} holds. Moreover, for $k = 2$, the off-diagonal term satisfies
 \[
   \frac{4s_*}{M + M^{-1}} S_{\mathrm{act}} \le 4s_*\, 2^{-n/12}\, n\log 2,
 \]
-which is strictly decreasing for $n > 12/\log 2 \approx 17.3$ and is strictly smaller than $C_0 - C_{0,2} = R_*\log 12 \approx 10.477$ for all $n \ge 48$ (at $n = 146$ it is at most $0.1017$). Thus for all $n \ge 48$, Theorem~\ref{thm:master} at $b = b_*$ yields
+which is strictly decreasing for $n > 12/\log 2 \approx 17.3$ and is strictly smaller than $C_0 - C_{0,2} = R_*\log 12 \approx 10.477$ for all $n \ge 48$ (at $n = 146$ it is at most $0.1017$). Thus for all $n \ge 48$, Theorem~\ref{thm:master} at $b = b_*$ yields $F_\sigma(n) \le 0$ ($\sigma := -\varepsilon \in \{-1, +1\}$, so $B = 2^n + \sigma$), where
 \[
-  Y_*\log B - R_*\log 3 \le \frac{R_*}{6} n\log 2 + R_*\log(1 + 2^{-n/6}) + C_0.
+  F_\sigma(n) := A_* n\log 2 + Y_*\log(1 + \sigma 2^{-n}) - R_*\log 3 - R_*\log(1 + 2^{-n/6}) - C_0.
 \]
-Direct $50$-digit evaluation (\texttt{anc/verify\_all\_bounds.py}) and monotonicity in $n$ yield a contradiction for every $n \ge 146$ (when $\varepsilon = +1$, i.e., $2^n - 1$) and every $n \ge 145$ (when $\varepsilon = -1$, i.e., $2^n + 1$).
+Every nonconstant term in $F_{-1}(n)$ is strictly increasing in $n$, and $F_{+1}(n) > F_{-1}(n)$ for every $n \ge 1$. Direct $50$-digit evaluation (\texttt{anc/verify\_all\_bounds.py}) gives $F_{-1}(146) > +0.05972 > 0$, yielding a contradiction for both signs for every $n \ge 146$.
 
 For the finite range $1 \le n \le 160$, our script \texttt{anc/verify\_2pow\_certs.py} (Section~\ref{sec:comp}) deterministically certifies every value of $2^n - 1$ and $2^n + 1$: each non-powerful value is either a Mersenne prime certified by the deterministic Lucas--Lehmer test ($n \in \{3,5,7,13,17,19,31,61,89,107,127\}$) or possesses an explicit simple prime divisor $p \parallel (2^n \pm 1)$ with $p \le 8.67 \times 10^{19} < 3.317 \times 10^{24}$, deterministically proven prime by $12$-base Miller--Rabin~\cite{SorensonWebster2017}. The only powerful values in $[1,160]$ are $2^1 - 1 = 1$ and $2^3 + 1 = 9$.
 \end{proof}
@@ -388,7 +398,7 @@ In particular, there are only finitely many pairs of integers $(a, n)$ with $a \
 \begin{proof}
 Assume $A \ge 10^{20}$ (else the claimed bounds hold trivially). Then:
 \begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
-  \item \emph{Stability:} $S_{\mathrm{act}} \ge \log B - 3\log 2 - \log 3 > 42.87 > 13.89 > 2s_*(\spht + l) + R_*$.
+  \item \emph{Stability:} $S_{\mathrm{act}} \ge \log(A - 1) - 3\log 2 - \log 3$, and at $x_0 = 20\log 10$ we have $D(x_0) - 3\log 2 - \log 3 > 28.99 > 0$, so~\eqref{eq:stab-deriv} gives stability for every $A \ge 10^{20}$.
   \item \emph{$k = 2$ absorption:} $A \ge 10^{20} > 7{,}300{,}802$, and $\frac{4s_*}{M + M^{-1}}S_{\mathrm{act}} \le 4s_* A^{-1/12}\log(A+1)$ decreases for $A > e^{12}$ and equals $4.583 < R_*\log 12 \approx 10.477$ at $A = 10^{20}$, so $C_0$ dominates the $k = 2$ right-hand side.
   \item \emph{Uniform defect for $p > 3$:} For $\kappa \ge m \ge 8$, $\frac{(1 - \kappa/12)_+}{\kappa} \le \rho_m := \frac{(1 - m/12)_+}{m}$, with $\rho_8 = \frac{1}{24}$, $\rho_9 = \frac{1}{36}$, $\rho_{10} = \frac{1}{60}$, $\rho_{11} = \frac{1}{132}$, $\rho_{12} = 0$. Hence $\Delta_{12}(A) \le \rho_m \log A$.
   \item \emph{Bookkeeping at $p = 2, 3$:} At $p = 3$, whether $3 \mid A$ ($\Delta_3 \le 5/6 < 1$), $3 \mid B$ with $m_3 \ge 2$ (active shortfall $\le Y_* < R_*$), or $3 \nmid AB$ ($\Delta_3 \le 1$), the excess loss relative to $Y_*\log B$ is at most $R_*\log 3$. At $p = 2$, the worst case occurs when $2 \mid B$ with $m_2 \in \{2,3\}$ (inactive: forfeiting $m_2 Y_*\log 2$ and incurring $\Delta_2 \le 2$), giving excess loss at most $(3Y_* + 2R_*)\log 2$; this dominates $2 \mid A$ ($\Delta_2 \le 4/3 < 2$), $m_2 \ge 4$ (shortfall $\le 4Y_* - 2J_\infty$), and $2 \nmid AB$ ($\Delta_2 \le 2$).
@@ -420,12 +430,16 @@ and dividing by $A_*$ gives $\log A \le 156.3423 + 23.38420\log\rad_{>3}(A)$.
 
 Three self-contained verification programs accompany this manuscript as ancillary files:
 \begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
-  \item \texttt{anc/verify\_all\_bounds.py}: $50$-digit \texttt{Decimal} arithmetic verification of Table~\ref{tab:constants}, the closed form $A_*/Y_* = (5-\sqrt{10})/9$, the $k=2$ threshold $(2+\sqrt{3})^{12} = 7{,}300{,}801.99999986\dots$, the Rosser--Schoenfeld monotonicity proof for $n \ge 150{,}000{,}000$, the $2^n \pm 1$ cutoffs ($145$ and $144$), and Corollaries~\ref{cor:mfull}--\ref{cor:radical}.
+  \item \texttt{anc/verify\_all\_bounds.py}: $50$-digit \texttt{Decimal} arithmetic verification of Table~\ref{tab:constants}, the closed form $A_*/Y_* = (5-\sqrt{10})/9$, the $k=2$ threshold $(2+\sqrt{3})^{12} = 7{,}300{,}801.99999986\dots$, the stability endpoint values $D(\log 39!)$, $D(24\log 2) - \log 3$, and $D(20\log 10) - 3\log 2 - \log 3$, the Rosser--Schoenfeld monotonicity proof for $n \ge 150{,}000{,}000$, the uniform $2^n \pm 1$ cutoff $n \ge 146$ ($F_{-1}(146) > +0.05972$), and Corollaries~\ref{cor:mfull}--\ref{cor:radical}.
   \item \texttt{anc/verify\_brocard.c}: multi-threaded C implementation (compiled with \texttt{clang -O3 -pthread}) verifying that for every $n \in [8, 150{,}000{,}000]$, $n! + 1$ is a quadratic non-residue modulo at least one of the $36$ consecutive primes $150{,}000{,}001$ through $150{,}000{,}577$ (zero survivors in $19.51\,\mathrm{s}$; sanity check confirming $n = 4, 5, 7$ are quadratic residues modulo all $36$ primes).
   \item \texttt{anc/verify\_2pow\_certs.py}: deterministic verification of $2^n \pm 1$ for all $1 \le n \le 160$, certifying each non-powerful value via either the deterministic Lucas--Lehmer test (for the $11$ Mersenne primes in this range) or an explicit simple prime divisor $p \parallel (2^n \pm 1)$ with $p < 3.317 \times 10^{24}$, deterministically proven prime by $12$-base Miller--Rabin~\cite{SorensonWebster2017}.
 \end{enumerate}
 
 In addition, an accompanying Lean~4 formalization prototype and architectural blueprint against the \texttt{openai/math} repository are provided separately, formalizing the algebraic identities, telescoping defect reduction, stability dichotomy, and downstream derivations of Brocard's problem, Erd\H{o}s~\#936, and Erd\H{o}s~\#977 from Theorem~\ref{thm:master}, and mapping the remaining bridge from \texttt{OAI.NumberTheory.Beal.Spectral} ($F = \Q$) to~\cite[Theorem~3.5]{EMW26} ($F = \Q(\sqrt{3})$).
+
+\medskip
+\noindent\textbf{Notes on concurrent work and acknowledgements.}
+Concurrently with the release of this manuscript, M.~Stander~\cite{Stander2026} obtained an independent conditional resolution of the Brocard--Ramanujan equation $n! + 1 = m^2$ from OpenAI's spectral height inequalities via a different construction tailored to squares, yielding $|n! - m^2| > 2^{n/40}$ for $n \ge 2^{20}$. We thank M.~Stander for a careful review of our initial revision that identified the fixed-constant stability phrasing in Sections~4 and~7 and the mismatch between the uniform displayed inequality and the $n = 145$ cutoff in Section~5.
 
 \begin{thebibliography}{99}
 
@@ -498,6 +512,11 @@ Illinois J. Math. \textbf{6} (1962), 64--94.
 J.~P.~Sorenson and J.~Webster,
 \emph{Strong pseudoprimes to twelve prime bases},
 Math. Comp. \textbf{86} (2017), no.~304, 985--1003.
+
+\bibitem{Stander2026}
+M.~Stander,
+\emph{A spectral approach to the Brocard--Ramanujan problem},
+preprint, December~15, 2026, \url{https://hexagonmath.org/2612.02337v1}.
 
 \end{thebibliography}
 

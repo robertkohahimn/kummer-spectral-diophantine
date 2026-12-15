@@ -64,7 +64,7 @@ print(f"\nExact k=2 threshold: M >= 2 + sqrt(3) = {M_min:.12f} => A >= (2+sqrt(3
 assert int(A_min_k2) + 1 == 7300802
 
 # ==============================================================================
-# 2. Exact 2^n +- 1 powerful cutoff (b = b*, sharpened Delta_3 <= 1)
+# 1b. Exact stability difference D(x) = log(e^x - 1) - T(x) at all 3 endpoints
 # ==============================================================================
 R = p_star["R"]
 Y = p_star["Y"]
@@ -72,7 +72,40 @@ A_r = p_star["A_r"]
 C0 = p_star["C0"]
 C0_k2 = p_star["C0_k2"]
 
-print("\n=== Exact 2^n +- 1 powerful cutoff (b = b*, Delta_3 <= 1) ===")
+def T_stab(x):
+    return Decimal(2) * s_star * (x / Decimal(12) + Decimal("0.5") * (Decimal(1) + (-x / Decimal(6)).exp()).ln() + Decimal("0.5") * ln2) + R
+
+def D_stab(x):
+    return (x.exp() - Decimal(1)).ln() - T_stab(x)
+
+log39f_val = sum(Decimal(j).ln() for j in range(1, 40))
+D_39 = D_stab(log39f_val)
+D_2pow24 = D_stab(Decimal(24) * ln2) - ln3
+D_10pow20 = D_stab(Decimal(20) * Decimal(10).ln()) - Decimal(3) * ln2 - ln3
+print("\n=== Monotone Stability Difference D(x) = log(e^x - 1) - T(x) ===")
+print(f"  D(log 39!)                       = {D_39:.6f} (> 81.09)")
+print(f"  D(24 log 2) - log 3              = {D_2pow24:.6f} (> 7.22)")
+print(f"  D(20 log 10) - 3 log 2 - log 3   = {D_10pow20:.6f} (> 28.99)")
+assert D_39 > Decimal("81.09") and D_2pow24 > Decimal("7.22") and D_10pow20 > Decimal("28.99")
+
+# ==============================================================================
+# 2. Exact 2^n +- 1 powerful cutoff (b = b*, uniform F_sigma(n) and div3 branch)
+# ==============================================================================
+print("\n=== Uniform displayed margin F_sigma(n) for 2^n + sigma (Section 5) ===")
+for n_check in [145, 146]:
+    for sig in [-1, +1]:
+        F_val = (
+            A_r * Decimal(n_check) * ln2
+            + Y * (Decimal(1) + Decimal(sig) * (Decimal(2) ** (-n_check))).ln()
+            - R * ln3
+            - R * (Decimal(1) + Decimal(2) ** (Decimal(-n_check) / Decimal(6))).ln()
+            - C0
+        )
+        print(f"  n={n_check}, sigma={sig:+d}: F_sigma(n) = {F_val:+.9f}")
+        if n_check == 146:
+            assert F_val > Decimal("0.05972")
+
+print("\n=== Exact 2^n +- 1 powerful check (per-n div3 branch, b = b*) ===")
 for label, eps in [("2^n - 1 (eps=+1)", +1), ("2^n + 1 (eps=-1)", -1)]:
     max_fail_n = 0
     for n in range(24, 200):
