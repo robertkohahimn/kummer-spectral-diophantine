@@ -1,12 +1,12 @@
 # Spectral Height Bounds for Kummer Shifts
 
-An arXiv-ready LaTeX preprint, independent computational verification suite, and Lean 4 formalization applying the first-order spectral inequality of OpenAI's December 14, 2026 manuscript on the Erdős–Mollin–Walsh conjecture (`[EMW26, Theorem 3.5]`) to the pure degree-$12$ Kummer coordinate $z^{12} = \varepsilon A$ ($\varepsilon \in \{+1, -1\}$).
+An arXiv-ready LaTeX preprint, independent computational verification suite, and Lean 4 formalization applying the first-order spectral inequality of OpenAI's December 14, 2026 manuscript on the Erdős–Mollin–Walsh conjecture (`[EMW26, Theorem 3.5]`) to the pure degree-12 Kummer coordinate $`z^{12} = \varepsilon A`$ ($`\varepsilon \in \{+1, -1\}`$).
 
 Assuming `[EMW26, Theorem 3.5]`, the Master Spectral Inequality (Theorem 1) simultaneously resolves:
-- **Brocard's Problem** ($n! + 1 = m^2 \iff n \in \{4, 5, 7\}$) — analytic cutoff $n < 150{,}000{,}000$ (exact prime sieve: $n \le 91{,}822{,}342$), closed by an independent $19.51\,\mathrm{s}$ C verifier.
-- **Erdős Problem \#936 (all four parts)** — $2^n - 1$ is powerful iff $n = 1$, $2^n + 1$ is powerful iff $n = 3$ (no Mersenne or Fermat number is ever powerful), and $n! \pm 1$ are powerful for only finitely many $n$.
-- **Erdős Problem \#977 (factorial variant)** — $\liminf_{n\to\infty} \frac{P^+(n! \pm 1)}{n \log n} \ge \frac{5 - \sqrt{10}}{9} \approx 0.20419137$, plus $P(2^n \pm 1) \gg 2^{((5-\sqrt{10})/9)n}$.
-- **Generalized Brocard ($n! + k$ powerful)**, **Uniform $m$-Full Bounds ($m \ge 8$)** ($A < 10^{2429}$ for $8$-full down to $A < 10^{63}$ for $12$-full), and an **Effective Radical Bound** $A < \max(10^{20}, e^{156.35} \operatorname{rad}_{>3}(A)^{23.3843})$ for $S$-units adjacent to powerful integers.
+- **Brocard's Problem** ($`n! + 1 = m^2 \iff n \in \{4, 5, 7\}`$) — analytic cutoff $`n < 150{,}000{,}000`$ (exact prime sieve: $`n \le 91{,}822{,}342`$), closed by an independent 19.51 s C verifier.
+- **Erdős Problem #936 (all four parts)** — $`2^n - 1`$ is powerful iff $`n = 1`$, $`2^n + 1`$ is powerful iff $`n = 3`$ (no Mersenne or Fermat number is ever powerful), and $`n! \pm 1`$ are powerful for only finitely many $`n`$.
+- **Erdős Problem #977 (factorial variant)** — $`\liminf_{n\to\infty} \frac{P^+(n! \pm 1)}{n \log n} \ge \frac{5 - \sqrt{10}}{9} \approx 0.20419137`$, plus $`P(2^n \pm 1) \gg 2^{((5-\sqrt{10})/9)n}`$.
+- **Generalized Brocard** ($`n! + k`$ powerful), **Uniform $`m`$-Full Bounds** ($`m \ge 8`$: $`A < 10^{2429}`$ for 8-full down to $`A < 10^{63}`$ for 12-full), and an **Effective Radical Bound** $`A < \max(10^{20},\, e^{156.35} \operatorname{rad}_{>3}(A)^{23.3843})`$ for $`S`$-units adjacent to powerful integers.
 
 ## Directory Layout
 
